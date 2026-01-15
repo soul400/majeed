@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعرف نفسك مع مجيد | Know Yourself with Majeed</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0a192f',
+                            800: '#112240',
+                            700: '#233554',
+                        },
+                        gold: {
+                            400: '#FFD700',
+                            500: '#E6C200',
+                        },
+                        pearl: '#e6f1ff',
+                        slate: '#8892b0',
+                    },
+                    fontFamily: {
+                        heading: ['Cairo', 'sans-serif'],
+                        body: ['Tajawal', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Global Reset & Base */
+        body {
+            background-color: #0a192f;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(35, 53, 84, 0.4) 0%, transparent 25%), 
+                radial-gradient(circle at 85% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 25%);
+            color: #e6f1ff;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(17, 34, 64, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a192f; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233554; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD700; 
+        }
+
+        /* Background Stars Animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 selection:bg-gold-400 selection:text-navy-900">
+
+    <!-- Background Stars Container -->
+    <div id="stars-container" class="stars"></div>
+
+    <main class="w-full max-w-4xl relative z-10">
+        
+        <!-- 1. HERO SECTION -->
+        <section id="hero-section" class="flex flex-col items-center text-center space-y-8 animate-fade-in">
+            <!-- Mystical Icon -->
+            <div class="w-32 h-32 mb-4 animate-float relative">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
+                    <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path>
+                </svg>
+                <div class="absolute inset-0 bg-gold-400 opacity-20 blur-xl rounded-full animate-pulse-slow"></div>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 tracking-tight leading-tight">
+                اعرف نفسك<br/>
+                <span class="text-gold-400 drop-shadow-md text-4xl md:text-6xl mt-2 block">مع مجيد</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate max-w-lg font-light leading-relaxed">
+                رحلة قصيرة إلى أعماق عقلك الباطن.. بـ 10 أسئلة فقط ستكشف ما يخفيه ظلك.
+                <br/><span class="text-sm opacity-70 mt-2 block font-mono tracking-widest uppercase">Are you ready to face your truth?</span>
+            </p>
+
+            <button onclick="app.startQuiz()" class="group relative px-10 py-4 bg-transparent border-2 border-gold-400 text-gold-400 font-bold rounded-full text-lg overflow-hidden transition-all duration-300 hover:text-navy-900 hover:shadow-[0_0_30px_rgba(255,215,0,0.4)]">
+                <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-gold-400 rounded-full group-hover:w-80 group-hover:h-80 -left-10 -top-10 opacity-100 -z-10"></span>
+                <span class="relative z-10 flex items-center gap-2">
+                    ابدأ الجلسة
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </span>
+            </button>
+        </section>
+
+        <!-- 2. QUIZ INTERFACE -->
+        <section id="quiz-section" class="hidden w-full max-w-2xl mx-auto animate-slide-up">
+            <div class="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden">
+                <!-- Header -->
+                <div class="flex justify-between items-end mb-6 border-b border-white/10 pb-4">
+                    <span class="text-gold-400 font-mono text-sm tracking-wider">SESSION #<span id="session-id">001</span></span>
+                    <div class="text-right">
+                        <span class="text-slate text-sm block">السؤال</span>
+                        <span class="text-2xl font-bold font-heading"><span id="q-current">1</span> <span class="text-slate text-lg font-normal">/ 10</span></span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-navy-900/50 h-2 rounded-full mb-8 overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-gold-400 w-0 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(255,215,0,0.5)]"></div>
+                </div>
+
+                <!-- Question -->
+                <h2 id="question-text" class="text-2xl md:text-3xl font-heading font-bold leading-normal mb-10 text-center min-h-[120px] flex items-center justify-center">
+                    جاري تحميل السؤال...
+                </h2>
+
+                <!-- Options Grid -->
+                <div id="options-grid" class="grid grid-cols-1 gap-4">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LOADING SCREEN -->
+        <section id="loading-section" class="hidden flex-col items-center justify-center space-y-6 text-center animate-fade-in">
+            <div class="relative w-24 h-24">
+                <div class="absolute inset-0 border-4 border-navy-700 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-gold-400 rounded-full border-t-transparent animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-2xl">🔮</div>
+            </div>
+            <div>
+                <h3 class="text-2xl font-heading font-bold text-gold-400">جاري تحليل الأنماط...</h3>
+                <p class="text-slate mt-2">يتم الآن ربط إجاباتك بأنماط الشخصية النفسية</p>
+            </div>
+        </section>
+
+        <!-- 4. RESULTS DASHBOARD -->
+        <section id="result-section" class="hidden w-full animate-slide-up pb-10">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center mb-8 relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-gold-400 to-transparent opacity-50"></div>
+
+                <span class="inline-block py-1 px-3 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-400 text-xs tracking-widest uppercase mb-6">Archetype Revealed</span>
+                
+                <h2 id="result-title" class="text-4xl md:text-5xl font-heading font-extrabold text-white mb-4 drop-shadow-lg">
+                    <!-- Archetype Name -->
+                </h2>
+                
+                <p id="result-desc" class="text-lg text-slate leading-relaxed max-w-2xl mx-auto mb-8 border-b border-white/10 pb-8">
+                    <!-- Description -->
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="location.reload()" class="px-8 py-3 bg-navy-700 hover:bg-navy-600 text-white rounded-xl transition-colors font-bold border border-white/10">
+                        جلسة جديدة
+                    </button>
+                    <!-- Future feature: Share button -->
+                </div>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <div class="max-w-3xl mx-auto">
+                <h3 class="text-xl font-heading font-bold text-white mb-6 flex items-center gap-3">
+                    <span class="w-1 h-8 bg-gold-400 rounded-full block"></span>
+                    تحليل تفصيلي لإجاباتك
+                </h3>
+                
+                <div id="detailed-analysis" class="space-y-4">
+                    <!-- Analysis Cards Injected Here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FIREBASE & LOGIC SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBL0prx_Uv6TpGMBB6etSiZXjR2QW2n-AI",
+            authDomain: "majeed-e1239.firebaseapp.com",
+            projectId: "majeed-e1239",
+            storageBucket: "majeed-e1239.firebasestorage.app",
+            messagingSenderId: "73758085900",
+            appId: "1:73758085900:web:2e80b6d7f05f2e8d232f29",
+            measurementId: "G-PZNT1CE28F"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Expose save function globally
+        window.saveResultToCloud = async (resultData) => {
+            try {
+                await addDoc(collection(db, "quiz_sessions"), {
+                    ...resultData,
+                    timestamp: serverTimestamp(),
+                    userAgent: navigator.userAgent
+                });
+                console.log("Session saved securely.");
+            } catch (e) {
+                console.warn("Offline mode: Result shown but not saved.", e);
+            }
+        };
+    </script>
+
+    <script>
+        // --- DATA LAYER ---
+        const ALL_QUESTIONS = [
+            // (Full question list from previous context preserved here)
+            {"id": 1, "text": "تخيل أن طائراً أزرق اللون دخل غرفتك وعلق فيها. في اليوم التالي، تغير لونه. ما هو اللون الذي أصبح عليه؟", "options": [{"text": "بقي أزرق كما هو", "type": "C"}, {"text": "أصبح ذهبي اللون", "type": "A"}, {"text": "أصبح أسود اللون", "type": "C"}, {"text": "أصبح أبيض اللون", "type": "B"}], "analysis": "هذا السؤال يكشف عن رد فعلك تجاه المصاعب والمفاجآت وتفاؤلك."},
+            {"id": 2, "text": "أنت تسير في غابة ووجدت مفتاحاً قديماً ملقى على الأرض. ماذا ستفعل؟", "options": [{"text": "ألتقطه وأحتفظ به", "type": "D"}, {"text": "أتركه مكانه وأكمل طريقي", "type": "C"}, {"text": "أبحث عن القفل أو الباب الخاص به فوراً", "type": "A"}, {"text": "أتخيل القصص حول من أضاعه", "type": "B"}], "analysis": "المفتاح يرمز إلى الفرص الجديدة في حياتك."},
+            {"id": 3, "text": "تقف أمام بحر هائج، كيف تشعر؟", "options": [{"text": "بالخوف والرغبة في الهرب", "type": "C"}, {"text": "بالحماس والتحدي", "type": "A"}, {"text": "بالسكينة والهدوء رغم الأمواج", "type": "B"}, {"text": "بالرغبة في الغوص واللعب", "type": "D"}], "analysis": "البحر يمثل علاقتك بمشاعرك العميقة والمجهول."},
+            {"id": 4, "text": "تحصلت على باقة ورد هدية، لكنك لا تعرف المرسل. ما هو أول خاطر ببالك؟", "options": [{"text": "أكيد هناك خطأ في العنوان", "type": "C"}, {"text": "معجب سري يحبني!", "type": "B"}, {"text": "شخص يريد مني مصلحة ما", "type": "A"}, {"text": "مفاجأة لطيفة أياً كان المصدر", "type": "D"}], "analysis": "هذا يعكس مدى ثقتك بنفسك وبالآخرين."},
+            {"id": 5, "text": "أنت تركب حصاناً وسار بك بسرعة جنونية، ماذا تفعل؟", "options": [{"text": "أشد اللجام بقوة لأوقفه", "type": "A"}, {"text": "أتمسك وأنتظر حتى يهدأ وحده", "type": "C"}, {"text": "أصرخ طلباً للمساعدة", "type": "B"}, {"text": "أستمتع بالسرعة والهواء", "type": "D"}], "analysis": "الحصان الجامح يمثل الأحداث الخارجة عن سيطرتك."},
+            {"id": 6, "text": "وجدت صندوقاً أسود في غرفتك لم تره من قبل. ماذا تتوقع بداخله؟", "options": [{"text": "كنز أو مال", "type": "A"}, {"text": "أفعى أو شيء مخيف", "type": "C"}, {"text": "رسالة قديمة أو ذكرى", "type": "B"}, {"text": "فراغ / لا شيء", "type": "D"}], "analysis": "الصندوق يمثل توقعاتك للمستقبل ونظرتك للمجهول."},
+            {"id": 7, "text": "جسر خشبي قديم يفصلك عن وجهتك. كيف ستعبره؟", "options": [{"text": "أركض بسرعة قبل أن يتحطم", "type": "D"}, {"text": "أفحص كل لوح خشبي قبل أن أخطو", "type": "C"}, {"text": "أبحث عن طريق آخر أكثر أماناً", "type": "A"}, {"text": "أعبر وأنا خائف جداً", "type": "B"}], "analysis": "الجسر يمثل طريقتك في اتخاذ القرارات المصيرية."},
+            {"id": 8, "text": "سقطت منك مزهرية غالية وانكسرت. ردة فعلك؟", "options": [{"text": "أغضب وألوم نفسي فوراً", "type": "A"}, {"text": "أحزن وأبكي على فقدانها", "type": "B"}, {"text": "أنظف المكان وأفكر في شراء بديل", "type": "C"}, {"text": "أقول فدوة.. مجرد مزهرية", "type": "D"}], "analysis": "يعكس هذا طريقة تعاملك مع الخسارة والفشل."},
+            {"id": 9, "text": "تنتظر صديقاً في مقهى وتأخر ساعة كاملة. ماذا تفعل؟", "options": [{"text": "أغادر المكان غاضباً", "type": "A"}, {"text": "أقلق عليه وأتصل بالمستشفيات", "type": "B"}, {"text": "أقرأ كتاباً حتى يأتي", "type": "C"}, {"text": "أتعرف على أشخاص جدد في المقهى", "type": "D"}], "analysis": "هذا الموقف يقيس صبرك وتسامحك الاجتماعي."},
+            {"id": 10, "text": "لو كنت ستتحول إلى شكل هندسي، ماذا تختار؟", "options": [{"text": "المربع (زوايا حادة وواضحة)", "type": "A"}, {"text": "الدائرة (احتواء ومرونة)", "type": "B"}, {"text": "المثلث (هدف واتجاه)", "type": "C"}, {"text": "شكل لولبي/عشوائي (حرية)", "type": "D"}], "analysis": "الشكل الهندسي يعكس صورتك الذاتية."},
+            {"id": 11, "text": "تمشي في طريق وفجأة ظهر أمامك جدار عالي يسد الطريق. ماذا تفعل؟", "options": [{"text": "أحاول تسلقه مهما كلف الأمر", "type": "A"}, {"text": "أجلس وأبكي من الإحباط", "type": "B"}, {"text": "أبحث عن طريق التفافي", "type": "C"}, {"text": "أرسم عليه رسمة وأعود أدراجي", "type": "D"}], "analysis": "الجدار يمثل العقبات النفسية التي تواجهك."},
+            {"id": 12, "text": "وجدت زجاجة عطر قديمة، عندما فتحتها ماذا كانت الرائحة؟", "options": [{"text": "رائحة زهور ومنعشة", "type": "B"}, {"text": "رائحة توابل قوية وحارة", "type": "A"}, {"text": "لا توجد رائحة (ماء)", "type": "C"}, {"text": "رائحة غريبة لا أعرفها", "type": "D"}], "analysis": "الرائحة تمثل انطباعك عن ذكريات الماضي."},
+            {"id": 13, "text": "لو كان بإمكانك ترويض حيوان مفترس ليصبح صديقك، ماذا تختار؟", "options": [{"text": "الأسد (ملك الغابة)", "type": "A"}, {"text": "الدلفين (الذكاء والمرح)", "type": "D"}, {"text": "الذئب (الوفاء والغموض)", "type": "C"}, {"text": "الحصان البري (الجمال)", "type": "B"}], "analysis": "الحيوان يمثل الصفة التي تتمنى أن يراها الناس فيك."},
+            {"id": 14, "text": "رأيت شعلة نار صغيرة في الظلام، ماذا تتخيل مصدرها؟", "options": [{"text": "نار مخيم ووناسة", "type": "D"}, {"text": "شمعة وحيدة", "type": "B"}, {"text": "حريق خطير يبدأ", "type": "A"}, {"text": "مصباح طريق", "type": "C"}], "analysis": "النار تمثل شغفك وطاقتك الداخلية."},
+            {"id": 15, "text": "دخلت منزلاً مهجوراً ووجدت طاولة عليها غطاء، ماذا يوجد تحت الغطاء؟", "options": [{"text": "سلاح قديم", "type": "A"}, {"text": "مرآة مكسورة", "type": "B"}, {"text": "كتاب مغبر", "type": "C"}, {"text": "صندوق مجوهرات", "type": "D"}], "analysis": "ما تحت الغطاء يمثل أسرارك الدفينة."},
+            {"id": 16, "text": "أنت في قارب وسط النهر، وفجأة سقط المجداف، ماذا تفعل؟", "options": [{"text": "أقفز لأحضره فوراً", "type": "A"}, {"text": "أستخدم يدي للتجديف", "type": "C"}, {"text": "أترك التيار يأخذني حيث يشاء", "type": "D"}, {"text": "أشعر بالذعر وألوح للمساعدة", "type": "B"}], "analysis": "المجداف يمثل أدواتك للتحكم في حياتك."},
+            {"id": 17, "text": "طلب منك اختيار مكان لقضاء إجازة أبدية، أين تختار؟", "options": [{"text": "جزيرة استوائية نائية", "type": "B"}, {"text": "مدينة حديثة وصاخبة", "type": "A"}, {"text": "كوخ في غابة هادئة", "type": "C"}, {"text": "سفينة تجوب العالم", "type": "D"}], "analysis": "مكان الإجازة يمثل بيئتك النفسية المثالية."},
+            {"id": 18, "text": "رأيت كوباً من الماء موضوعاً على الطاولة، كيف تصفه؟", "options": [{"text": "نصف ممتلئ", "type": "D"}, {"text": "نصف فارغ", "type": "C"}, {"text": "كوب يحتاج للغسيل", "type": "A"}, {"text": "كوب ينتظر من يشربه", "type": "B"}], "analysis": "نظرتك للكوب تمثل نظرتك التقليدية للتفاؤل والتشاؤم."},
+            {"id": 19, "text": "تخيل أنك تقف على قمة جبل عالٍ جداً، ماذا تقول لنفسك؟", "options": [{"text": "أنا ملك العالم!", "type": "A"}, {"text": "المنظر مخيف، أريد النزول", "type": "B"}, {"text": "كيف سأنزل من هنا بأمان؟", "type": "C"}, {"text": "يا له من منظر رائع للتصوير", "type": "D"}], "analysis": "قمة الجبل تمثل لحظة تحقيق أهدافك الكبرى."},
+            {"id": 20, "text": "تمشي في الليل وسمعت خطوات خلفك، ماذا تفعل؟", "options": [{"text": "ألتفت فوراً لأواجه الشخص", "type": "A"}, {"text": "أسرع في مشيتي دون التفات", "type": "C"}, {"text": "أتخيل أنه وحش أو شبح", "type": "B"}, {"text": "أقف وأسأل: من هناك؟", "type": "D"}], "analysis": "الخطوات خلفك تمثل مخاوفك التي تلاحقك."},
+            {"id": 21, "text": "لو كنت لوناً في علبة ألوان، أي لون ستكون؟", "options": [{"text": "الأحمر (القوة والإثارة)", "type": "A"}, {"text": "الأزرق (الهدوء والعمق)", "type": "C"}, {"text": "الأصفر (المرح والضوء)", "type": "D"}, {"text": "الأبيض (النقاء والبدايات)", "type": "B"}], "analysis": "اللون يعكس الهالة التي تحب أن تظهر بها."},
+            {"id": 22, "text": "استيقظت ووجدت أنك أصبحت تملك قدرة الطيران، أين تذهب أولاً؟", "options": [{"text": "أطير فوق مدينتي لأراقب الناس", "type": "A"}, {"text": "أطير للسحب وأنام عليها", "type": "B"}, {"text": "أسافر لبلد لم أزره من قبل", "type": "D"}, {"text": "أجرب مهاراتي في الطيران بحذر", "type": "C"}], "analysis": "الطيران يمثل الحرية وكيفية استخدامك للقوة."},
+            {"id": 23, "text": "أمامك مرآة سحرية تريك شياً واحداً، ماذا تريد أن ترى؟", "options": [{"text": "مستقبلي بعد 10 سنوات", "type": "A"}, {"text": "شخص عزيز فقدته", "type": "B"}, {"text": "حقيقة أمري ونفسيتي", "type": "C"}, {"text": "مكان الكنز المفقود", "type": "D"}], "analysis": "المرآة تعكس أولوياتك الحالية."},
+            {"id": 24, "text": "وجدت بيضة غريبة الشكل في الحديقة، ماذا سيخرج منها؟", "options": [{"text": "طائر جارح قوي", "type": "A"}, {"text": "مخلوق فضائي لطيف", "type": "D"}, {"text": "ثعبان سام", "type": "C"}, {"text": "عصفور جميل يغرد", "type": "B"}], "analysis": "البيضة تمثل توقعاتك لما يخبئه لك أطفالك أو مشاريعك."},
+            {"id": 25, "text": "أنت في مسرحية، أي دور تختار؟", "options": [{"text": "البطل المنقذ", "type": "A"}, {"text": "الراوي الحكيم", "type": "C"}, {"text": "الشخصية الكوميدية المحبوبة", "type": "D"}, {"text": "الشخصية التراجيدية المؤثرة", "type": "B"}], "analysis": "الدور المسرحي يعكس دورك الاجتماعي المفضل."},
+            {"id": 26, "text": "سقط المطر فجأة وأنت في الشارع، ماذا تفعل؟", "options": [{"text": "أركض لأقرب مظلة", "type": "C"}, {"text": "أكمل مشيي ولا أبالي", "type": "A"}, {"text": "أفتح فمي وألعب تحت المطر", "type": "D"}, {"text": "أشعر بالحزن والكآبة", "type": "B"}], "analysis": "المطر يمثل تعاملك مع تقلبات الحياة اليومية."},
+            {"id": 27, "text": "لو كان حياتك فيلماً، ما هو تصنيفه؟", "options": [{"text": "أكشن وإثارة", "type": "A"}, {"text": "دراما ورومانسية", "type": "B"}, {"text": "وثائقي وعلمي", "type": "C"}, {"text": "كوميدي ومغامرات", "type": "D"}], "analysis": "تصنيف الفيلم هو نظرتك لنمط حياتك الحالي."},
+            {"id": 28, "text": "دخلت متاهة ضخمة، كيف ستخرج منها؟", "options": [{"text": "أمشي وبيدي اليمنى على الجدار دائماً", "type": "C"}, {"text": "أركض عشوائياً حتى أجد المخرج", "type": "D"}, {"text": "أتسلق الجدران لأرى من فوق", "type": "A"}, {"text": "أجلس وأنتظر المساعدة", "type": "B"}], "analysis": "المتاهة تمثل أسلوبك في حل المشكلات المعقدة."},
+            {"id": 29, "text": "وجدت حقيبة مليئة بالمال في مكان عام، ماذا تفعل؟", "options": [{"text": "أسلمها للشرطة فوراً", "type": "C"}, {"text": "آخذها.. الحظ ابتسم لي", "type": "A"}, {"text": "أبحث عن صاحبها بنفسي", "type": "B"}, {"text": "أتخيل ماذا يمكنني شرائه بها فقط", "type": "D"}], "analysis": "الحقيبة تمثل قيمك الأخلاقية وعلاقتك بالمادة."},
+            {"id": 30, "text": "تخيل أنك شجرة، أين تود أن تكون مزروعاً؟", "options": [{"text": "فوق جبل عالي وحيدة", "type": "A"}, {"text": "في حديقة منزل مليئة بالأطفال", "type": "B"}, {"text": "في غابة كثيفة مع أشجار أخرى", "type": "D"}, {"text": "في محمية طبيعية هادئة", "type": "C"}], "analysis": "موقع الشجرة يمثل مكانك المفضل في المجتمع."},
+            {"id": 31, "text": "أي جزء من اليوم تفضل؟", "options": [{"text": "الصباح الباكر (النشاط)", "type": "A"}, {"text": "الظهيرة (العمل)", "type": "C"}, {"text": "الغروب (الرومانسية)", "type": "B"}, {"text": "الليل المتأخر (الهدوء والسر)", "type": "D"}], "analysis": "الوقت المفضل يعكس إيقاعك البيولوجي والنفسي."},
+            {"id": 32, "text": "لو خيروك أن تفقد إحدى الحواس، أي واحدة تضحي بها؟", "options": [{"text": "الشم", "type": "C"}, {"text": "التذوق", "type": "A"}, {"text": "السمع", "type": "D"}, {"text": "البصر", "type": "B"}], "analysis": "الحاسة التي تضحي بها هي الأقل ارتباطاً بملذاتك."},
+            {"id": 33, "text": "تخيل أنك سحابة، ما هو شكلك؟", "options": [{"text": "سحابة رعدية سوداء ضخمة", "type": "A"}, {"text": "غيمة بيضاء صغيرة قطنية", "type": "B"}, {"text": "ضباب خفيف يغطي الأرض", "type": "C"}, {"text": "سحابة سريعة الحركة", "type": "D"}], "analysis": "شكل السحابة يعكس حالتك المزاجية الغالبة."},
+            {"id": 34, "text": "انقطعت الكهرباء وأنت وحدك في البيت، ماذا تفعل؟", "options": [{"text": "أشعل الشموع وأستمتع بالهدوء", "type": "B"}, {"text": "أذهب لتفقد قاطع الكهرباء فوراً", "type": "A"}, {"text": "أنام حتى تعود", "type": "C"}, {"text": "أخرج من البيت لأي مكان منير", "type": "D"}], "analysis": "الظلام يمثل تعاملك مع الوحدة المفاجئة."},
+            {"id": 35, "text": "تلقيت دعوة لحفلة تنكرية، ماذا سترتدي؟", "options": [{"text": "زي ملك أو قائد تاريخي", "type": "A"}, {"text": "زي مضحك أو كرتوني", "type": "D"}, {"text": "قناع بسيط فقط لا يخفي هويتي", "type": "C"}, {"text": "زي غامض (شبح أو ساحر)", "type": "B"}], "analysis": "الزي التنكري يمثل الوجه الآخر لشخصيتك."},
+            {"id": 36, "text": "أنت في صحراء ووجدت واحة، ماذا تفعل أولاً؟", "options": [{"text": "أشرب الماء فوراً", "type": "D"}, {"text": "أغسل وجهي ويدي", "type": "C"}, {"text": "أتأكد من خلو المكان من الخطر", "type": "A"}, {"text": "أجلس أتأمل جمال الماء", "type": "B"}], "analysis": "الواحة تمثل تعاملك مع الراحة بعد العناء."},
+            {"id": 37, "text": "أي نوع من الموسيقى تفضل في السيارة؟", "options": [{"text": "موسيقى حماسية وصاخبة", "type": "A"}, {"text": "أغاني كلاسيكية وهادئة", "type": "B"}, {"text": "برامج حوارية أو أخبار", "type": "C"}, {"text": "أي شيء عشوائي من الراديو", "type": "D"}], "analysis": "الموسيقى تعكس وتيرة أفكارك."},
+            {"id": 38, "text": "لو كان لديك آلة زمن، إلى أين تذهب؟", "options": [{"text": "الماضي لتصحيح خطأ", "type": "B"}, {"text": "المستقبل لأرى التكنولوجيا", "type": "A"}, {"text": "الماضي لأقابل شخصية تاريخية", "type": "C"}, {"text": "المستقبل لأعرف أرقام اليانصيب", "type": "D"}], "analysis": "السفر عبر الزمن يكشف عن ندمك أو طموحك."},
+            {"id": 39, "text": "ما هو الشيء الذي لا يمكنك الخروج من المنزل بدونه؟", "options": [{"text": "هاتفي الجوال", "type": "D"}, {"text": "محفظتي ونقودي", "type": "A"}, {"text": "ساعتي", "type": "C"}, {"text": "صورة شخص عزيز", "type": "B"}], "analysis": "الغرض يمثل اعتمادك الأساسي في الحياة."},
+            {"id": 40, "text": "وجدت باباً مغلقاً في منزلك لم تلاحظه من قبل، ماذا تفعل؟", "options": [{"text": "أفتحه فوراً دون تردد", "type": "D"}, {"text": "أحاول التصنت لما خلفه", "type": "C"}, {"text": "أنادي أحداً ليفتحه معي", "type": "B"}, {"text": "أكسره إذا لم يفتح", "type": "A"}], "analysis": "الباب السري يمثل فضولك وجرأتك."},
+            {"id": 41, "text": "أي حيوان أليف تفضل تربيته؟", "options": [{"text": "كلب حراسة قوي", "type": "A"}, {"text": "قطة هادئة ومستقلة", "type": "C"}, {"text": "ببغاء متكلم ومرح", "type": "D"}, {"text": "أرنب صغير ولطيف", "type": "B"}], "analysis": "الحيوان الأليف يعكس نوع الرفقة التي تريحك."},
+            {"id": 42, "text": "تخيل أنك في السيرك، ماذا تود أن تكون؟", "options": [{"text": "مدرو الحيوانات (السيطرة)", "type": "A"}, {"text": "لاعب الأكروبات (المخاطرة)", "type": "D"}, {"text": "الساحر (الذكاء)", "type": "C"}, {"text": "المهرج (إسعاد الناس)", "type": "B"}], "analysis": "دور السيرك يمثل مهاراتك الاجتماعية."},
+            {"id": 43, "text": "أمامك طريقان، أحدهما معبد ومستقيم والآخر وعر وغامض. أيهما تختار؟", "options": [{"text": "المعبد والمستقيم", "type": "C"}, {"text": "الوعر والغامض", "type": "D"}, {"text": "أشق طريقي الخاص خارج المسار", "type": "A"}, {"text": "أنتظر أحداً يمر وأتبعه", "type": "B"}], "analysis": "الطريق يمثل خياراتك المهنية."},
+            {"id": 44, "text": "لو كان العالم سينتهي غداً، ماذا تفعل اليوم؟", "options": [{"text": "أقضيه مع عائلتي وأحبابي", "type": "B"}, {"text": "أفعل كل ما كان ممنوعاً", "type": "D"}, {"text": "أصلي وأتعبد", "type": "C"}, {"text": "أحاول إيجاد طريقة للنجاة", "type": "A"}], "analysis": "نهاية العالم تكشف عن قيمك العليا."},
+            {"id": 45, "text": "ما هو الفصل المفضل لديك في السنة؟", "options": [{"text": "الصيف (الحيوية)", "type": "A"}, {"text": "الشتاء (الدفء الداخلي)", "type": "B"}, {"text": "الخريف (التغيير)", "type": "C"}, {"text": "الربيع (البدايات)", "type": "D"}], "analysis": "الفصل المفضل يعكس طبيعتك العاطفية."},
+            {"id": 46, "text": "تخيل أنك تبني منزلاً، ما هي أهم غرفة فيه؟", "options": [{"text": "غرفة الجلوس (للضيوف)", "type": "A"}, {"text": "غرفة النوم (للراحة)", "type": "B"}, {"text": "المكتب (للعمل)", "type": "C"}, {"text": "المطبخ (للمتعة)", "type": "D"}], "analysis": "الغرفة الأهم تمثل مركز حياتك."},
+            {"id": 47, "text": "وجدت رسالة في زجاجة على الشاطئ، ماذا تتوقع بداخلها؟", "options": [{"text": "خريطة كنز", "type": "A"}, {"text": "قصة حب حزينة", "type": "B"}, {"text": "تحذير من خطر", "type": "C"}, {"text": "نكتة أو رسمة مضحكة", "type": "D"}], "analysis": "الرسالة تمثل ما تنتظره من القدر."},
+            {"id": 48, "text": "أهداك شخص هدية مغلفة بغلاف أحمر، ماذا تتوقع؟", "options": [{"text": "شيء باهظ الثمن", "type": "A"}, {"text": "شيء رومانسي", "type": "B"}, {"text": "لعبة أو تسلية", "type": "D"}, {"text": "ملابس أو شيء مفيد", "type": "C"}], "analysis": "توقعاتك للهدية تعكس لغة الحب لديك."},
+            {"id": 49, "text": "تخيل أنك ملك، ما هو أول قرار تتخذه؟", "options": [{"text": "زيادة قوة الجيش", "type": "A"}, {"text": "بناء مدارس ومستشفيات", "type": "C"}, {"text": "إقامة احتفالات للشعب", "type": "D"}, {"text": "مساعدة الفقراء بنفسي", "type": "B"}], "analysis": "القرار الملكي يعكس فلسفتك في القيادة."},
+            {"id": 50, "text": "لو كنت ستكتب كتاباً عن حياتك، ماذا سيكون عنوانه؟", "options": [{"text": "رحلة النجاح والصعود", "type": "A"}, {"text": "أيام من المشاعر", "type": "B"}, {"text": "كيف تفهم الحياة", "type": "C"}, {"text": "مغامرات لا تنتهي", "type": "D"}], "analysis": "عنوان الكتاب هو ملخص هويتك."},
+            {"id": 51, "text": "تخيل أنك تنظر إلى السماء الزرقاء الصافية، وفجأة ظهر شيء فيها. ماذا رأيت؟", "options": [{"text": "طائرة تحلق عالياً", "type": "A"}, {"text": "بالون ملون يطير", "type": "D"}, {"text": "وجه شخص يبتسم", "type": "B"}, {"text": "غيمة غريبة الشكل", "type": "C"}], "analysis": "السماء تمثل طموحاتك، وما يظهر فيها يعكس تركيزك الحالي."},
+            {"id": 52, "text": "أنت في غرفة انتظار بيضاء تماماً، كيف تشعر؟", "options": [{"text": "بالهدوء والراحة", "type": "C"}, {"text": "بالملل والرغبة في المغادرة", "type": "D"}, {"text": "بالوحدة والخوف", "type": "B"}, {"text": "بالترقب لشيء مهم", "type": "A"}], "analysis": "الغرفة البيضاء تمثل علاقتك بالموت أو الحياة الآخرة."},
+            {"id": 53, "text": "وجدت سلمًا طويلاً يمتد للسماء، كم درجة ستصعد؟", "options": [{"text": "بضع درجات فقط لأرى المنظر", "type": "C"}, {"text": "حتى المنتصف ثم أتعب", "type": "B"}, {"text": "للأعلى تماماً بلا توقف", "type": "A"}, {"text": "سأصعد وأنزل للعب", "type": "D"}], "analysis": "السلم يمثل إصرارك على تحقيق أهدافك المهنية."},
+            {"id": 54, "text": "تعطلت سيارتك في طريق مهجور، ماذا تفعل؟", "options": [{"text": "أحاول إصلاحها بنفسي", "type": "A"}, {"text": "أشير للسيارات المارة للمساعدة", "type": "D"}, {"text": "أتصل بصديق وأنتظره", "type": "B"}, {"text": "أقفل الأبواب وأنتظر الصباح", "type": "C"}], "analysis": "الموقف يعكس اعتمادك على النفس مقابل الآخرين."},
+            {"id": 55, "text": "لو كنت ستختار وشمًا (Tattoo) رمزيًا، ماذا سيكون؟", "options": [{"text": "اسم شخص أحبه", "type": "B"}, {"text": "رمز قبلي أو سيف", "type": "A"}, {"text": "جملة حكيمة أو تاريخ", "type": "C"}, {"text": "طائر أو جناح", "type": "D"}], "analysis": "الوشم يمثل الشيء الذي تريد أن يعرفك الناس به للأبد."},
+            {"id": 56, "text": "دخلت مقهى وطلبت قهوة، كيف تحبها؟", "options": [{"text": "سادة ومرة (Black)", "type": "A"}, {"text": "حلوة ومليئة بالإضافات", "type": "D"}, {"text": "متوازنة ومضبوطة", "type": "C"}, {"text": "دافئة وتريح الأعصاب", "type": "B"}], "analysis": "القهوة تمثل ذوقك في الحياة: الجدية مقابل المتعة."},
+            {"id": 57, "text": "تخيل أنك نائم وحلمت بكابوس، عن ماذا كان؟", "options": [{"text": "أحد يطاردني", "type": "C"}, {"text": "سقوط من مكان عالٍ", "type": "A"}, {"text": "فقدان شخص عزيز", "type": "B"}, {"text": "التوهان في مكان غريب", "type": "D"}], "analysis": "الكابوس يعكس أكبر مخاوفك الحالية."},
+            {"id": 58, "text": "تلقيت مبلغاً ضخماً من المال فجأة، ما هو أول شيء تشتريه؟", "options": [{"text": "منزل أو عقار", "type": "A"}, {"text": "تذكرة سفر حول العالم", "type": "D"}, {"text": "هدايا لعائلتي", "type": "B"}, {"text": "أضعه في البنك كوديعة", "type": "C"}], "analysis": "طريقة صرف المال المفاجئ تكشف أولوياتك الحقيقية."},
+            {"id": 59, "text": "أنت في حديقة حيوان، أي قسم تزوره أولاً؟", "options": [{"text": "الأسود والنمور", "type": "A"}, {"text": "القرود والمرح", "type": "D"}, {"text": "الزواحف والأنواع النادرة", "type": "C"}, {"text": "الطيور الملونة", "type": "B"}], "analysis": "الحيوان المفضل يعكس جانبك الفطري."},
+            {"id": 60, "text": "سقطت منك القهوة على ملابسك قبل اجتماع مهم، ماذا تفعل؟", "options": [{"text": "أضحك وأحولها لمزحة", "type": "D"}, {"text": "أغضب ويتعكر مزاجي", "type": "A"}, {"text": "أحاول تنظيفها بهدوء في الحمام", "type": "C"}, {"text": "أشعر بالإحراج الشديد وأرتبك", "type": "B"}], "analysis": "رد فعلك يمثل مرونتك النفسية تحت الضغط."},
+            {"id": 61, "text": "رأيت بالوناً أحمر يطير في السماء ويبتعد، ماذا تشعر؟", "options": [{"text": "أن شيئاً جميلاً يرحل", "type": "B"}, {"text": "أنها مجرد بالونة ضائعة", "type": "A"}, {"text": "أتساءل أين ستسقط", "type": "C"}, {"text": "منظر جميل ومريح", "type": "D"}], "analysis": "البالون الطائر يمثل الأحلام التي لم تحققها."},
+            {"id": 62, "text": "أي نوع من الأسلحة تختار في لعبة فيديو؟", "options": [{"text": "سيف ومواجهة مباشرة", "type": "A"}, {"text": "قوس وسهم (مسافة)", "type": "C"}, {"text": "سحر وقدرات خاصة", "type": "D"}, {"text": "درع لحماية الفريق", "type": "B"}], "analysis": "السلاح يمثل أسلوبك في التعامل مع النزاعات."},
+            {"id": 63, "text": "وجدت كتاباً بعنوان 'حقيقة العالم'، هل تقرؤه؟", "options": [{"text": "نعم، فوراً ومن الغلاف للغلاف", "type": "C"}, {"text": "لا، أفضل العيش بجهلي وسعادتي", "type": "B"}, {"text": "أقرأ الفهرس فقط لأخذ فكرة", "type": "A"}, {"text": "أبحث عن الصور فيه", "type": "D"}], "analysis": "يعكس هذا مدى رغبتك في المعرفة مقابل الراحة النفسية."},
+            {"id": 64, "text": "تخيل أنك تزرع حديقة، ماذا ستزرع فيها بكثرة؟", "options": [{"text": "خضروات وفواكه للأكل", "type": "A"}, {"text": "ورود حمراء رومانسية", "type": "B"}, {"text": "أشجار ضخمة للظل", "type": "C"}, {"text": "زهور برية عشوائية", "type": "D"}], "analysis": "الحديقة تمثل ما تحب أن تقدمه للآخرين."},
+            {"id": 65, "text": "أي كوكب تود زيارته؟", "options": [{"text": "المريخ (التحدي والمستقبل)", "type": "A"}, {"text": "الزهرة (الجمال والغموض)", "type": "B"}, {"text": "زحل (النظام والحلقات)", "type": "C"}, {"text": "المشتري (الضخامة والعظمة)", "type": "D"}], "analysis": "الكوكب يعكس طموحك خارج حدود المألوف."},
+            {"id": 66, "text": "سمعت صوتاً يناديك من خلف جدار، كيف تتخيل الصوت؟", "options": [{"text": "صوت آمر وقوي", "type": "A"}, {"text": "صوت ناعم ومألوف", "type": "B"}, {"text": "همس غامض", "type": "C"}, {"text": "ضحكة مرحة", "type": "D"}], "analysis": "الصوت يمثل ضميرك الداخلي وكيف يخاطبك."},
+            {"id": 67, "text": "لو كان بإمكانك تغيير لون السماء، ماذا تختار؟", "options": [{"text": "أحمر ناري", "type": "A"}, {"text": "بنفسجي حالم", "type": "D"}, {"text": "رمادي هادئ", "type": "C"}, {"text": "وردي رومانسي", "type": "B"}], "analysis": "لون السماء المفضل يعكس جوك النفسي العام."},
+            {"id": 68, "text": "وجدت مفتاحاً ذهبياً صغيراً جداً، ماذا يفتح برأيك؟", "options": [{"text": "صندوق مجوهرات", "type": "A"}, {"text": "مذكرات سرية", "type": "B"}, {"text": "باب سحري صغير", "type": "D"}, {"text": "درج مكتب قديم", "type": "C"}], "analysis": "المفتاح الصغير يمثل أسرارك الشخصية جداً."},
+            {"id": 69, "text": "أي نوع من الأحذية تفضل لبسه يومياً؟", "options": [{"text": "حذاء رسمي وأنيق", "type": "A"}, {"text": "حذاء رياضي مريح", "type": "D"}, {"text": "حذاء عملي يتحمل المشي", "type": "C"}, {"text": "صندل أو حذاء خفيف", "type": "B"}], "analysis": "الحذاء يعكس وتيرة حياتك واستعدادك للعمل."},
+            {"id": 70, "text": "تخيل أنك سمكة في المحيط، أين تسبح؟", "options": [{"text": "قرب السطح مع الشمس", "type": "D"}, {"text": "في الأعماق المظلمة والهادئة", "type": "C"}, {"text": "وسط سرب كبير من الأسماك", "type": "B"}, {"text": "تطارد فريسة وحدك", "type": "A"}], "analysis": "مكان السباحة يمثل مدى استقلاليتك."},
+            {"id": 71, "text": "رأيت نجماً يسقط في السماء، ماذا تتمنى؟", "options": [{"text": "النجاح والثروة", "type": "A"}, {"text": "الحب الحقيقي", "type": "B"}, {"text": "الصحة وراحة البال", "type": "C"}, {"text": "مغامرة جديدة", "type": "D"}], "analysis": "الأمنية تمثل النقص الذي تشعر به حالياً."},
+            {"id": 72, "text": "لو كنت ستعيش في عصر آخر، ماذا تختار؟", "options": [{"text": "عصر الفرسان والملوك", "type": "A"}, {"text": "عصر النهضة والفنون", "type": "B"}, {"text": "المستقبل البعيد", "type": "D"}, {"text": "الماضي البسيط والريف", "type": "C"}], "analysis": "العصر المفضل يعكس قيمك: القوة، الجمال، التطور، أو البساطة."},
+            {"id": 73, "text": "ما هو شعورك تجاه المرتفعات؟", "options": [{"text": "أحبها وأشعر بالسيطرة", "type": "A"}, {"text": "أخاف منها جداً", "type": "C"}, {"text": "أشعر برغبة في الطيران", "type": "D"}, {"text": "تصيبني بالدوار", "type": "B"}], "analysis": "المرتفعات تمثل طموحك ومدى خوفك من الفشل."},
+            {"id": 74, "text": "دخلت غرفة مليئة بالمرايا، ماذا ترى؟", "options": [{"text": "عيوبي تتكرر", "type": "C"}, {"text": "أناقة مظهري", "type": "A"}, {"text": "وجوه كثيرة مضحكة", "type": "D"}, {"text": "أشعر بالضياع", "type": "B"}], "analysis": "غرفة المرايا تعكس ثقتك بنفسك وصورتك الذاتية."},
+            {"id": 75, "text": "أي فاكهة تفضل؟", "options": [{"text": "أناناس (قاسية من الخارج حلوة من الداخل)", "type": "A"}, {"text": "عنب (تؤكل في مجموعات)", "type": "D"}, {"text": "تفاح (تقليدية وصحية)", "type": "C"}, {"text": "فراولة (عاطفية ولذيذة)", "type": "B"}], "analysis": "الفاكهة ترمز لطريقتك في تكوين الصداقات."},
+            {"id": 76, "text": "تخيل أنك وجدت بوابة زمنية، هل تدخلها؟", "options": [{"text": "نعم، فوراً للمغامرة", "type": "D"}, {"text": "أتردد وأفكر في العواقب", "type": "C"}, {"text": "فقط إذا كان معي شخص أحبه", "type": "B"}, {"text": "نعم، لأغير التاريخ", "type": "A"}], "analysis": "البوابة تمثل استعدادك للتغيير الجذري."},
+            {"id": 77, "text": "لو كان لديك قوة خارقة واحدة، ماذا تكون؟", "options": [{"text": "قراءة الأفكار", "type": "C"}, {"text": "القوة الجسدية الخارقة", "type": "A"}, {"text": "الشفاء والعلاج", "type": "B"}, {"text": "الاختفاء", "type": "D"}], "analysis": "القوة الخارقة تكشف عما ينقصك لتشعر بالأمان."},
+            {"id": 78, "text": "كيف تفضل قضاء يوم ممطر؟", "options": [{"text": "العمل وإنجاز المهام", "type": "A"}, {"text": "مشاهدة فيلم درامي", "type": "B"}, {"text": "القراءة بهدوء", "type": "C"}, {"text": "اللعب في الخارج", "type": "D"}], "analysis": "اليوم الممطر يمثل وقت الفراغ والعزلة."},
+            {"id": 79, "text": "أمامك طريق جبلي وعر، كيف تصعده؟", "options": [{"text": "بسرعة وقوة", "type": "A"}, {"text": "بخطوات مدروسة وحذرة", "type": "C"}, {"text": "أستمتع بالمناظر أثناء الصعود", "type": "D"}, {"text": "أحتاج لمن يساعدني في الصعود", "type": "B"}], "analysis": "الطريق الجبلي يمثل رحلتك المهنية."},
+            {"id": 80, "text": "وجدت طائراً جريحاً، ماذا تفعل؟", "options": [{"text": "أعالجه حتى يطير", "type": "B"}, {"text": "آخذه للطبيب البيطري (المختص)", "type": "C"}, {"text": "أتركه للطبيعة تأخذ مجراها", "type": "A"}, {"text": "أحاول تربيته كحيوان أليف", "type": "D"}], "analysis": "الطائر الجريح يمثل تعاملك مع الضعفاء."},
+            {"id": 81, "text": "أي نمط هندسي يجذبك أكثر؟", "options": [{"text": "الخطوط المستقيمة والمتوازية", "type": "A"}, {"text": "الدوائر والمنحنيات", "type": "B"}, {"text": "المثلثات والأهرامات", "type": "C"}, {"text": "الأشكال المتداخلة العشوائية", "type": "D"}], "analysis": "الأشكال الهندسية تعكس طريقة تفكيرك: منظم، مرن، هادف، أو مبدع."},
+            {"id": 82, "text": "تخيل أنك في قارب وسط بحيرة ضبابية، ماذا تفعل؟", "options": [{"text": "أجدف بقوة في اتجاه واحد", "type": "A"}, {"text": "أنتظر حتى ينقشع الضباب", "type": "C"}, {"text": "أخاف وأتخيل وحوشاً", "type": "B"}, {"text": "أستمتع بالغموض والهدوء", "type": "D"}], "analysis": "الضباب يمثل المستقبل المجهول."},
+            {"id": 83, "text": "لو كنت ستكتب رسالة للعالم، ماذا سيكون محتواها؟", "options": [{"text": "تحفيز للعمل والنجاح", "type": "A"}, {"text": "دعوة للحب والسلام", "type": "B"}, {"text": "حقائق ومعلومات هامة", "type": "C"}, {"text": "نكتة لترسم البسمة", "type": "D"}], "analysis": "الرسالة تمثل دورك الذي تريد لعبه في المجتمع."},
+            {"id": 84, "text": "دخلت غابة مظلمة وسمعت صوتاً، ماذا تتوقع أن يكون؟", "options": [{"text": "وحش مفترس", "type": "C"}, {"text": "رياح تداعب الأشجار", "type": "B"}, {"text": "شخص يراقبني", "type": "A"}, {"text": "بومة أو حيوان ليلي", "type": "D"}], "analysis": "أصوات الغابة تمثل مخاوفك اللاواعية."},
+            {"id": 85, "text": "أي نوع من الجسور تفضل عبوره؟", "options": [{"text": "جسر حجري صلب", "type": "A"}, {"text": "جسر خشبي معلق يتأرجح", "type": "D"}, {"text": "جسر حديث تكنولوجي", "type": "C"}, {"text": "جسر مزين بالزهور", "type": "B"}], "analysis": "الجسر يمثل انتقالك لمراحل جديدة في الحياة."},
+            {"id": 86, "text": "وجدت حقيبة سفر جاهزة، إلى أين تأخذك؟", "options": [{"text": "لرحلة عمل مهمة", "type": "A"}, {"text": "لشهر عسل جديد", "type": "B"}, {"text": "لمغامرة تخييم", "type": "D"}, {"text": "لزيارة متاحف ومعالم", "type": "C"}], "analysis": "وجهة السفر تعكس ما تحتاجه لتجديد طاقتك."},
+            {"id": 87, "text": "تخيل أنك شمعة، كيف تحترق؟", "options": [{"text": "بشعلة قوية وكبيرة", "type": "A"}, {"text": "ببطء وهدوء لتدوم طويلاً", "type": "C"}, {"text": "برائحة عطرية فواحة", "type": "B"}, {"text": "بشعلة راقصة ومتغيرة", "type": "D"}], "analysis": "الشمعة تمثل طريقة استهلاكك لطاقتك الحيوية."},
+            {"id": 88, "text": "أي نوع من الهدايا تفضل تقديمه؟", "options": [{"text": "هدية عملية ومفيدة", "type": "A"}, {"text": "هدية صنعتها بيدك", "type": "B"}, {"text": "كتاب أو أداة تعلم", "type": "C"}, {"text": "تجربة (تذكرة حفل/سفر)", "type": "D"}], "analysis": "نوع الهدية يعكس كيف تعبر عن اهتمامك بالآخرين."},
+            {"id": 89, "text": "رأيت باباً مغلقاً بسلاسل حديدية، ماذا يوجد خلفه؟", "options": [{"text": "كنز ممنوع", "type": "A"}, {"text": "سر خطير", "type": "C"}, {"text": "ذكريات مؤلمة", "type": "B"}, {"text": "وحش محبوس", "type": "D"}], "analysis": "الباب المغلق يمثل ما تحاول كبته في عقلك الباطن."},
+            {"id": 90, "text": "ما هو رد فعلك إذا مدحك شخص غريب؟", "options": [{"text": "أشكر بثقة (أعرف ذلك)", "type": "A"}, {"text": "أخجل وأحمر خجلاً", "type": "B"}, {"text": "أشك في نواياه", "type": "C"}, {"text": "أفرح وأجامله فوراً", "type": "D"}], "analysis": "رد الفعل على المدح يعكس تقديرك لذاتك."},
+            {"id": 91, "text": "تخيل أنك تجلس أمام مدفأة في الشتاء، ماذا تفعل؟", "options": [{"text": "أخطط لليوم التالي", "type": "A"}, {"text": "أغفو وأحلم", "type": "B"}, {"text": "أقرأ كتاباً", "type": "C"}, {"text": "أحكي قصصاً للأصدقاء", "type": "D"}], "analysis": "جلسة المدفأة تمثل حالتك الذهنية في وقت الراحة."},
+            {"id": 92, "text": "أي عنصر من الطبيعة تشعر أنه يشبهك؟", "options": [{"text": "الجبل (الثبات)", "type": "A"}, {"text": "النهر (التدفق)", "type": "B"}, {"text": "الريح (التغيير)", "type": "D"}, {"text": "الأرض (العطاء)", "type": "C"}], "analysis": "العنصر الطبيعي يعكس جوهر شخصيتك."},
+            {"id": 93, "text": "لو خيروك أن تقتني لوحة فنية، ماذا يكون موضوعها؟", "options": [{"text": "بورتريه لشخصية عظيمة", "type": "A"}, {"text": "منظر طبيعي هادئ", "type": "C"}, {"text": "مشهد سريالي غريب", "type": "D"}, {"text": "عاشقان تحت المطر", "type": "B"}], "analysis": "اللوحة الفنية تعكس ما تبحث عنه من إلهام."},
+            {"id": 94, "text": "انكسر كعب حذائك (أو تمزق حذاؤك) في الشارع، ماذا تفعل؟", "options": [{"text": "أمشي حافياً ولا أبالي", "type": "D"}, {"text": "أشتري بديلاً فوراً", "type": "A"}, {"text": "أشعر بالإحراج الشديد", "type": "B"}, {"text": "أحاول إصلاحه مؤقتاً", "type": "C"}], "analysis": "الموقف المحرج يعكس ثقتك بنفسك أمام الناس."},
+            {"id": 95, "text": "تخيل أنك وجدت بيضة ديناصور ستفقس، ماذا ستفعل بها؟", "options": [{"text": "أبيعها لمتحف وأصبح ثرياً", "type": "A"}, {"text": "أربيها سراً كحيواني الخاص", "type": "D"}, {"text": "أدرسها علمياً", "type": "C"}, {"text": "أخاف منها وأهرب", "type": "B"}], "analysis": "بيضة الديناصور تمثل تعاملك مع الفرص النادرة والخطرة."},
+            {"id": 96, "text": "أي نوع من النهايات تفضل في الأفلام؟", "options": [{"text": "النهاية السعيدة التقليدية", "type": "B"}, {"text": "النهاية المفتوحة والغامضة", "type": "D"}, {"text": "انتصار البطل وسحق الشرير", "type": "A"}, {"text": "النهاية الواقعية والمنطقية", "type": "C"}], "analysis": "نهاية الفيلم تعكس نظرتك للعدالة في الحياة."},
+            {"id": 97, "text": "تخيل أنك في مسابقة جري، وفي آخر لحظة تعثرت، ماذا تفعل؟", "options": [{"text": "أقوم وأكمل حتى لو كنت الأخير", "type": "A"}, {"text": "أنسحب وأحاول مرة أخرى لاحقاً", "type": "C"}, {"text": "أضحك على نفسي", "type": "D"}, {"text": "أبكي من القهر", "type": "B"}], "analysis": "السقوط في السباق يمثل تعاملك مع الفشل العلني."},
+            {"id": 98, "text": "لو كان بإمكانك التحدث مع الحيوانات، أي حيوان تختار؟", "options": [{"text": "الأسد (لأفهم القيادة)", "type": "A"}, {"text": "القطة (لأفهم الاستقلال)", "type": "C"}, {"text": "الكلب (لأشعر بالوفاء)", "type": "B"}, {"text": "الطائر (لأعرف أخبار العالم)", "type": "D"}], "analysis": "الحوار مع الحيوان يعكس الحكمة التي تنقصك."},
+            {"id": 99, "text": "وجدت زجاجة عطر فارغة ولكن رائحتها جميلة، ماذا تفعل؟", "options": [{"text": "أحتفظ بها للذكرى", "type": "B"}, {"text": "أرميها (لا فائدة منها)", "type": "A"}, {"text": "أحاول معرفة اسم العطر لأشتريه", "type": "C"}, {"text": "أملأها بماء ملون للزينة", "type": "D"}], "analysis": "الزجاجة الفارغة تمثل علاقتك بالماضي المنتهي."},
+            {"id": 100, "text": "وصلت لنهاية الاختبار، كيف تتخيل نتيجتك؟", "options": [{"text": "أنا الأفضل (قائد)", "type": "A"}, {"text": "أنا شخص معقد وعميق", "type": "C"}, {"text": "أنا إنسان طيب ومحبوب", "type": "B"}, {"text": "أنا مجنون ومبدع", "type": "D"}], "analysis": "توقعك للنتيجة هو أصدق تعبير عن صورتك الذاتية."}
+        ];
+
+        // --- UI LOGIC ---
+        const app = {
+            state: {
+                questions: [],
+                currentIndex: 0,
+                scores: { A: 0, B: 0, C: 0, D: 0 },
+                userHistory: []
+            },
+
+            init: function() {
+                // Generate Stars Background
+                const container = document.getElementById('stars-container');
+                for(let i=0; i<50; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.width = Math.random() * 3 + 'px';
+                    star.style.height = star.style.width;
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.animation = `pulse ${Math.random() * 3 + 2}s infinite`;
+                    container.appendChild(star);
+                }
+            },
+
+            shuffle: function(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            },
+
+            startQuiz: function() {
+                // Reset State
+                this.state.currentIndex = 0;
+                this.state.scores = { A: 0, B: 0, C: 0, D: 0 };
+                this.state.userHistory = [];
+                
+                // Prepare 10 random questions
+                const shuffled = this.shuffle([...ALL_QUESTIONS]);
+                this.state.questions = shuffled.slice(0, 10);
+                
+                // Show Session ID
+                document.getElementById('session-id').innerText = Math.floor(Math.random() * 9000) + 1000;
+
+                // Switch UI
+                this.toggleSection('hero-section', false);
+                this.toggleSection('quiz-section', true);
+                
+                this.renderQuestion();
+            },
+
+            renderQuestion: function() {
+                const q = this.state.questions[this.state.currentIndex];
+                
+                // Update Progress UI
+                const progressPercent = ((this.state.currentIndex) / 10) * 100;
+                document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+                document.getElementById('q-current').innerText = this.state.currentIndex + 1;
+                
+                // Animate Text Change
+                const qText = document.getElementById('question-text');
+                qText.style.opacity = 0;
+                setTimeout(() => {
+                    qText.innerText = q.text;
+                    qText.style.opacity = 1;
+                }, 200);
+
+                // Render Options
+                const grid = document.getElementById('options-grid');
+                grid.innerHTML = '';
+                
+                const shuffledOptions = this.shuffle([...q.options]);
+                
+                shuffledOptions.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    // تنظيف النص: إزالة أي شيء بين القوسين
+                    const cleanText = opt.text.replace(/\s*\(.*?\)\s*/g, '').trim();
+
+                    // Styling: Glassmorphism button
+                    btn.className = `glass-button w-full p-5 rounded-xl text-right text-lg md:text-xl font-body text-pearl relative overflow-hidden group`;
+                    
+                    btn.innerHTML = `
+                        <span class="relative z-10 flex items-center justify-between">
+                            <span>${cleanText}</span>
+                            <span class="w-6 h-6 rounded-full border border-gold-400/30 flex items-center justify-center text-xs text-gold-400 opacity-50 group-hover:opacity-100 group-hover:bg-gold-400 group-hover:text-navy-900 transition-all">
+                                ${['A','B','C','D'][idx]}
+                            </span>
+                        </span>
+                    `;
+                    
+                    btn.onclick = () => this.handleAnswer(opt, q);
+                    grid.appendChild(btn);
+                    
+                    // Stagger animation
+                    btn.style.opacity = '0';
+                    btn.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        btn.style.transition = 'all 0.3s ease';
+                        btn.style.opacity = '1';
+                        btn.style.transform = 'translateY(0)';
+                    }, idx * 100);
+                });
+            },
+
+            handleAnswer: function(selectedOption, questionObj) {
+                // Record Logic
+                this.state.scores[selectedOption.type]++;
+                this.state.userHistory.push({
+                    question: questionObj.text,
+                    answer: selectedOption.text,
+                    type: selectedOption.type,
+                    analysis: questionObj.analysis
+                });
+
+                // Progress Logic
+                this.state.currentIndex++;
+                document.getElementById('progress-bar').style.width = `${((this.state.currentIndex) / 10) * 100}%`;
+
+                if (this.state.currentIndex < 10) {
+                    setTimeout(() => this.renderQuestion(), 300);
+                } else {
+                    this.finishQuiz();
+                }
+            },
+
+            finishQuiz: async function() {
+                this.toggleSection('quiz-section', false);
+                this.toggleSection('loading-section', true);
+
+                // Calculate Result
+                const maxType = Object.keys(this.state.scores).reduce((a, b) => this.state.scores[a] > this.state.scores[b] ? a : b);
+                const archetypeData = this.getArchetypeData(maxType);
+
+                // Prepare Data
+                const resultPayload = {
+                    archetype: archetypeData.title,
+                    scores: this.state.scores,
+                    details: this.state.userHistory
+                };
+
+                // Fake Loading delay for immersion
+                setTimeout(async () => {
+                    // Try to save to Firebase
+                    if (window.saveResultToCloud) {
+                        await window.saveResultToCloud(resultPayload);
+                    }
+                    
+                    this.renderResult(archetypeData);
+                    this.toggleSection('loading-section', false);
+                    this.toggleSection('result-section', true);
+                }, 2000);
+            },
+
+            getArchetypeData: function(type) {
+                const types = {
+                    'A': { title: 'القائد المحارب (النار)', desc: 'أنت شخصية لا تقبل بالحلول الوسط. لديك طاقة عالية جداً ورغبة في السيطرة على مسار حياتك. تميل للمواجهة وتحل المشاكل بالأفعال لا بالأقوال.' },
+                    'B': { title: 'الفنان الحالم (الماء)', desc: 'أنت شخصية عاطفية جداً، وقراراتك تأتي من "القلب". في داخلك طفل يبحث عن الأمان والحب. تتأثر جداً ببيئتك وتمتص مشاعر الآخرين.' },
+                    'C': { title: 'المفكر المحلل (الأرض)', desc: 'أنت صوت العقل. تحلل كل شيء، ولا تخطو خطوة إلا وأنت واثق منها. الاستقرار والمنطق هما محرك حياتك، والناس يثقون برأيك جداً.' },
+                    'D': { title: 'الروح الحرة (الهواء)', desc: 'أنت تكره القيود! تعشق المغامرة والتجديد. مرن جداً وتتأقلم مع أي وضع. التفاؤل هو وقودك، وتكره الروتين والملل.' }
+                };
+                return types[type];
+            },
+
+            renderResult: function(data) {
+                document.getElementById('result-title').innerText = data.title;
+                document.getElementById('result-desc').innerText = data.desc;
+
+                const container = document.getElementById('detailed-analysis');
+                container.innerHTML = '';
+
+                this.state.userHistory.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card p-6 rounded-xl border-r-4 border-r-gold-400 text-right mb-4 hover:bg-white/5 transition-colors';
+                    card.innerHTML = `
+                        <div class="text-slate text-xs mb-2">سؤال ${index + 1}</div>
+                        <h4 class="text-white font-bold mb-2 text-sm md:text-base">${item.question}</h4>
+                        <div class="flex justify-between items-center bg-navy-900/50 p-3 rounded-lg mb-3">
+                            <span class="text-gold-400 text-sm font-bold">${item.answer}</span>
+                            <span class="text-xs text-slate opacity-50">خيارك</span>
+                        </div>
+                        <p class="text-sm text-pearl leading-relaxed">💡 ${item.analysis}</p>
+                    `;
+                    container.appendChild(card);
+                });
+            },
+
+            toggleSection: function(id, show) {
+                const el = document.getElementById(id);
+                if (show) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex'); // or block based on layout, using flex for sections
+                    if(id === 'quiz-section' || id === 'result-section') el.classList.remove('flex'), el.classList.add('block');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex', 'block');
+                }
+            }
+        };
+
+        // Start
+        window.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
